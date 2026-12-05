@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrado Ignoti — projects</title>
+<meta name="description" content="Corrado Ignoti, Cremona, Italy. ESP32 and e-paper firmware, iOS apps, Home Assistant integrations and web tools.">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/616838?v=4&s=64">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --text: #1c1c1a;
+    --muted: #6b6a65;
+    --line: #e4e2dc;
+    --accent: #c2410c;
+    --chip: #f0eee8;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413;
+      --surface: #1d1d1b;
+      --text: #ecebe6;
+      --muted: #9b9a93;
+      --line: #2e2d2a;
+      --accent: #fb923c;
+      --chip: #262624;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 72px 0 48px; }
+  .who { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .who img { width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--line); }
+  h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+  .place { color: var(--muted); margin: 6px 0 0; }
+  .intro { font-size: 1.15rem; max-width: 62ch; margin: 32px 0 0; }
+  .intro em { font-style: normal; color: var(--accent); }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+  .links a {
+    text-decoration: none; font-size: .95rem;
+    padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+  h2 {
+    font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+    margin: 0 0 20px; padding-top: 8px; border-top: 1px solid var(--line);
+  }
+  section { padding: 24px 0 40px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 22px 18px; display: flex; flex-direction: column;
+  }
+  .card .kind { font-size: .8rem; color: var(--accent); font-weight: 600; margin: 0 0 4px; }
+  .card h3 { font-size: 1.25rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .card p { margin: 0 0 14px; color: var(--text); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 14px; padding-top: 4px; }
+  .tags span { font-size: .78rem; background: var(--chip); color: var(--muted); padding: 2px 9px; border-radius: 6px; }
+  .card .actions { display: flex; gap: 16px; flex-wrap: wrap; font-size: .92rem; border-top: 1px solid var(--line); padding-top: 12px; }
+  .card .actions a { text-decoration: none; color: var(--accent); font-weight: 500; }
+  .card .actions a:hover { text-decoration: underline; }
+
+  .more { list-style: none; padding: 0; margin: 0; }
+  .more li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .more li:last-child { border-bottom: 0; }
+  .more a { font-weight: 600; text-decoration: none; min-width: 200px; }
+  .more a:hover { color: var(--accent); }
+  .more span { color: var(--muted); flex: 1; min-width: 240px; }
+
+  footer { color: var(--muted); font-size: .88rem; padding: 32px 0 56px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="who">
+    <img src="https://avatars.githubusercontent.com/u/616838?v=4&s=176" alt="Photo of Corrado Ignoti">
+    <div>
+      <h1>Corrado Ignoti</h1>
+      <p class="place">Cremona, Italy</p>
+    </div>
+  </div>
+  <p class="intro">
+    I love technology and I like to write software, today also with the help of AI. 
+    I like embedded systems and MeshCore and Meshtastic radios and telecommunications.
+    I ported the CrossPoint Reader firmware to the Waveshare ESP32-S3 3.97" e-paper dev board and I maintain a HACS integration for CrossPoint e-readers.
+    I build small, useful things: <em>firmware for ESP32 boards and e-paper screens</em>,
+    iPhone and Apple Watch apps, Home Assistant integrations and web tools that make
+    public data easier to read. Almost all of it is open source.
+  </p>
+  <nav class="links">
+    <a href="https://github.com/corradoignoti">GitHub</a>
+    <a href="mailto:corrado@corradoignoti.it">corrado@corradoignoti.it</a>
+  </nav>
+</header>
+
+<section id="hardware">
+  <h2>Hardware and firmware</h2>
+  <div class="grid">
+
+    <article class="card">
+      <p class="kind">E-paper voice recorder</p>
+      <h3>Annota</h3>
+      <p>Turns a Waveshare ESP32-S3 e-paper board (1.54" or 3.97") into a pocket voice-note
+        recorder. Record from the onboard mic, browse notes with the buttons and send any clip
+        to an AI provider for a transcript with its own title and abstract. Includes a built-in
+        web file manager.</p>
+      <div class="tags"><span>C/C++</span><span>ESP32-S3</span><span>LVGL</span><span>e-paper</span><span>AI</span></div>
+      <div class="actions">
+        <a href="https://annota.fizban.net">Website &amp; flasher</a>
+        <a href="https://github.com/corradoignoti/annota">Code</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <p class="kind">Desk weather station</p>
+      <h3>Aurigae</h3>
+      <p>Firmware for ESP32 “Cheap Yellow Display” boards: live weather, moon phase, air
+        quality and UV index in an LVGL interface. Browser-based setup and OTA updates, backed
+        by a small moon-phase API service.</p>
+      <div class="tags"><span>C</span><span>ESP32</span><span>LVGL</span><span>Open-Meteo</span><span>GPLv3</span></div>
+      <div class="actions">
+        <a href="https://aurigae.fizban.net">Website &amp; flasher</a>
+        <a href="https://github.com/corradoignoti/Aurigae-cyd">Code</a>
+        <a href="https://github.com/corradoignoti/aurigae_moonphases">Moon-phase API</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <p class="kind">E-reader open source</p>
+      <h3>CrossPoint Reader for Waveshare 3.97"</h3>
+      <p>A port of the open-source CrossPoint Reader firmware to the Waveshare ESP32-S3 3.97"
+        e-paper dev board: a home-made EPUB reader.</p>
+      <div class="tags"><span>C++</span><span>ESP32-S3</span><span>EPUB</span><span>e-ink</span></div>
+      <div class="actions">
+        <a href="https://github.com/corradoignoti/crosspoint-reader">Code</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <p class="kind">Home Assistant integration</p>
+      <h3>ha-crosspoint</h3>
+      <p>A HACS integration that manages a library of books and wallpapers and sends it over
+        Wi-Fi to CrossPoint e-readers, with CrossPoint Sync reading stats right inside Home Assistant.</p>
+      <div class="tags"><span>Python</span><span>Home Assistant</span><span>HACS</span></div>
+      <div class="actions">
+        <a href="https://github.com/corradoignoti/ha-crosspoint">Code</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="web">
+  <h2>Apps and web tools</h2>
+  <div class="grid">
+
+    <article class="card">
+      <p class="kind">Fuel prices</p>
+      <h3>MyPB</h3>
+      <p>Find nearby fuel stations and compare prices across Italy, with data updated daily.
+        An installable web app (PWA) with table and map views, a documented Flask API and a
+        native app for iPhone and Apple Watch.</p>
+      <div class="tags"><span>Python</span><span>Flask</span><span>PWA</span><span>SwiftUI</span><span>watchOS</span></div>
+      <div class="actions">
+        <a href="https://mypb.fizban.net">Open MyPB</a>
+        <a href="https://github.com/corradoignoti/mypb">Web code</a>
+        <a href="https://github.com/corradoignoti/mypb_app">App code</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <p class="kind">Community map</p>
+      <h3>Educational map for AGESCI Cremona-Lodi</h3>
+      <p>A hexagon-based map that helps scout leaders read their area: where children and
+        teenagers of scouting age live, where there are signs of educational poverty and how far
+        the nearest group is. Built on aggregated ISTAT and OpenStreetMap open data.</p>
+      <div class="tags"><span>Python</span><span>MapLibre GL</span><span>ISTAT</span><span>OpenStreetMap</span></div>
+      <div class="actions">
+        <a href="https://corradoignoti.github.io/mappa-scout-zona-crlo/">Open the map</a>
+        <a href="https://corradoignoti.github.io/mappa-scout-zona-crlo/documentazione/">Documentation (IT)</a>
+        <a href="https://github.com/corradoignoti/mappa-scout-zona-crlo">Code</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="contributions">
+  <h2>Contributions</h2>
+  <ul class="more">
+    <li><a href="https://github.com/corradoignoti/MeshCoreOne">MeshCoreOne</a><span>Fork of the native MeshCore client for Apple devices (LoRa mesh networking).</span></li>
+    <li><a href="https://github.com/corradoignoti/default">HACS default</a><span>Fork of the HACS default repository registry.</span></li>
+  </ul>
+</section>
+
+<footer>
+  © 2026 Corrado Ignoti · Hosted on GitHub Pages
+</footer>
+
+</div>
+</body>
+</html>
